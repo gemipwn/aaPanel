@@ -24,7 +24,7 @@ wget https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/aapanel-en.sh
 }
 
 function Chinese(){
-wget https://ghfast.top/https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/aapanel-zh.sh  -O aapanel-zh.sh && chmod +x aapanel-zh.sh && clear && ./aapanel-zh.sh
+wget https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/aapanel-zh.sh  -O aapanel-zh.sh && chmod +x aapanel-zh.sh && clear && ./aapanel-zh.sh
 }
 
 # 菜单

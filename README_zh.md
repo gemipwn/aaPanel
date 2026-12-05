@@ -18,13 +18,8 @@
 
 ## 使用方法
 
-### 国外VPS
 ~~~
 wget https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/aapanel.sh  -O aapanel.sh && chmod +x aapanel.sh && clear && ./aapanel.sh
-~~~
-### 国内VPS
-~~~
-wget https://ghfast.top/https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/aapanel.sh  -O aapanel.sh && chmod +x aapanel.sh && clear && ./aapanel.sh
 ~~~
 
 ## 更新日志
