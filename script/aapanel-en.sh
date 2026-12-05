@@ -34,12 +34,22 @@ bash "/root/bt-install.sh"
 }
 
 # 降级aapanel GitHub下载 (最后一个无广告版本)
+# Release assets remain on the upstream repo; scripts/docs use this repo
 function downgrade-aapanel(){
-wget -O "/root/LinuxPanel_EN-6.8.23.zip" "https://ghfast.top/https://github.com/gemipwn/aaPanel/releases/download/1.0/LinuxPanel_EN-6.8.23.zip"
+wget -O "/root/LinuxPanel_EN-6.8.23.zip" "https://ghfast.top/https://github.com/AaronYES/aaPanel/releases/download/1.0/LinuxPanel_EN-6.8.23.zip"
+if [ ! -s "/root/LinuxPanel_EN-6.8.23.zip" ]; then
+    red "Download failed. Please check network or proxy and retry."
+    return 1
+fi
 red "Download complete, downgrading."
-unzip LinuxPanel_EN-6.8.23.zip
+cd /root
+unzip -o LinuxPanel_EN-6.8.23.zip
+if [ ! -d "/root/panel" ]; then
+    red "Unzip failed. panel directory not found."
+    return 1
+fi
 cd /root/panel
-wget -O "/root/panel/downgrade.sh" "https://ghfast.top/https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/downgrade.sh" 
+wget -O "/root/panel/downgrade.sh" "https://ghfast.top/https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/downgrade.sh"
 bash "/root/panel/downgrade.sh"
 red "Downgrade succeeded."
 rm /root/LinuxPanel_EN-6.8.23.zip /root/panel/ -rf
@@ -47,9 +57,18 @@ rm /root/LinuxPanel_EN-6.8.23.zip /root/panel/ -rf
 
 ## 降级宝塔面板
 function downgrade-bt(){
-wget -O "/root/LinuxPanel-7.7.0.zip" "https://ghfast.top/https://github.com/gemipwn/aaPanel/releases/download/1.3/LinuxPanel-7.7.0.zip"
+wget -O "/root/LinuxPanel-7.7.0.zip" "https://ghfast.top/https://github.com/AaronYES/aaPanel/releases/download/1.3/LinuxPanel-7.7.0.zip"
+if [ ! -s "/root/LinuxPanel-7.7.0.zip" ]; then
+    red "Download failed. Please check network or proxy and retry."
+    return 1
+fi
 blue "Download complete, downgrading."
-unzip LinuxPanel-7.7.0.zip
+cd /root
+unzip -o LinuxPanel-7.7.0.zip
+if [ ! -d "/root/panel" ]; then
+    red "Unzip failed. panel directory not found."
+    return 1
+fi
 cd /root/panel
 bash /root/panel/update.sh
 red "Downgrade succeeded."
@@ -97,7 +116,11 @@ chattr +i -R /www/server/panel/logs/request
 
 function sinicization-gacjie(){
 # 汉化 来自 https://gitee.com/gacjie/aapanel_chinese 
-wget -O /root/chinese.zip https://ghfast.top/https://github.com/gemipwn/aaPanel/releases/download/1.2/aapanel_chinese-6.8.21.zip
+wget -O /root/chinese.zip https://ghfast.top/https://github.com/AaronYES/aaPanel/releases/download/1.2/aapanel_chinese-6.8.21.zip
+if [ ! -s "/root/chinese.zip" ]; then
+    red "Download failed. Please check network or proxy and retry."
+    return 1
+fi
 unzip -o /root/chinese.zip -d /www/server/
 rm /root/chinese.zip -rf
 /etc/init.d/bt restart

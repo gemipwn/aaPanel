@@ -34,12 +34,22 @@ bash "/root/bt-install.sh"
 }
 
 # 降级aapanel GitHub下载 (最后一个无广告版本)
+# Release 资源仍托管在上游仓库，脚本与文档使用本仓库地址
 function downgrade-aapanel(){
-wget -O "/root/LinuxPanel_EN-6.8.23.zip" "https://ghfast.top/https://github.com/gemipwn/aaPanel/releases/download/1.0/LinuxPanel_EN-6.8.23.zip"
+wget -O "/root/LinuxPanel_EN-6.8.23.zip" "https://ghfast.top/https://github.com/AaronYES/aaPanel/releases/download/1.0/LinuxPanel_EN-6.8.23.zip"
+if [ ! -s "/root/LinuxPanel_EN-6.8.23.zip" ]; then
+    red "下载失败,请检查网络或代理后重试."
+    return 1
+fi
 red "下载完成,正在降级."
-unzip LinuxPanel_EN-6.8.23.zip
+cd /root
+unzip -o LinuxPanel_EN-6.8.23.zip
+if [ ! -d "/root/panel" ]; then
+    red "解压失败,未找到 panel 目录."
+    return 1
+fi
 cd /root/panel
-wget -O "/root/panel/downgrade.sh" "https://ghfast.top/https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/downgrade.sh" 
+wget -O "/root/panel/downgrade.sh" "https://ghfast.top/https://raw.githubusercontent.com/gemipwn/aaPanel/main/script/downgrade.sh"
 bash "/root/panel/downgrade.sh"
 red "降级成功."
 rm /root/LinuxPanel_EN-6.8.23.zip /root/panel/ -rf
@@ -47,9 +57,18 @@ rm /root/LinuxPanel_EN-6.8.23.zip /root/panel/ -rf
 
 ## 降级宝塔面板
 function downgrade-bt(){
-wget -O "/root/LinuxPanel-7.7.0.zip" "https://ghfast.top/https://github.com/gemipwn/aaPanel/releases/download/1.3/LinuxPanel-7.7.0.zip"
+wget -O "/root/LinuxPanel-7.7.0.zip" "https://ghfast.top/https://github.com/AaronYES/aaPanel/releases/download/1.3/LinuxPanel-7.7.0.zip"
+if [ ! -s "/root/LinuxPanel-7.7.0.zip" ]; then
+    red "下载失败,请检查网络或代理后重试."
+    return 1
+fi
 blue "下载完成,正在降级."
-unzip LinuxPanel-7.7.0.zip
+cd /root
+unzip -o LinuxPanel-7.7.0.zip
+if [ ! -d "/root/panel" ]; then
+    red "解压失败,未找到 panel 目录."
+    return 1
+fi
 cd /root/panel
 bash /root/panel/update.sh
 red "降级成功."
@@ -97,7 +116,11 @@ chattr +i -R /www/server/panel/logs/request
 
 function sinicization-gacjie(){
 # 汉化 来自 https://gitee.com/gacjie/aapanel_chinese 
-wget -O /root/chinese.zip https://ghfast.top/https://github.com/gemipwn/aaPanel/releases/download/1.2/aapanel_chinese-6.8.21.zip
+wget -O /root/chinese.zip https://ghfast.top/https://github.com/AaronYES/aaPanel/releases/download/1.2/aapanel_chinese-6.8.21.zip
+if [ ! -s "/root/chinese.zip" ]; then
+    red "下载失败,请检查网络或代理后重试."
+    return 1
+fi
 unzip -o /root/chinese.zip -d /www/server/
 rm /root/chinese.zip -rf
 /etc/init.d/bt restart
